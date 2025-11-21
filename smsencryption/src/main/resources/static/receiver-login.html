@@ -1,0 +1,52 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+ 	<meta charset="UTF-8" />
+ 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ 	<title>Receiver Login - SMS Encryption</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+ </head>
+ <body>
+ 	<nav class="navbar">
+ 		<div class="container nav-wrap">
+ 			<a href="index.html" class="brand"><div class="logo"></div><span>SMS Encryption</span></a>
+ 			<div class="nav-links">
+				<a data-nav href="login.html" data-login>Login</a>
+				<a data-nav href="register.html" data-register>Register</a>
+				<a data-nav href="index.html">Dashboard</a>
+				<a data-nav href="send-sms.html">Send SMS</a>
+				<a data-nav href="encryption.html">Encryption</a>
+				<a data-nav href="decrypt.html">Decrypt</a>
+ 				<button class="btn ghost" data-logout style="display:none">Logout</button>
+ 			</div>
+ 		</div>
+ 	</nav>
+
+ 	<main class="container">
+ 		<div class="card form-card">
+ 			<h2 class="m-0">Receiver Login</h2>
+ 			<p class="desc">Login using your phone number and password to decrypt messages sent to you.</p>
+			<form class="form" data-form="receiver-login" method="post" action="javascript:void(0);">
+				<label class="label" for="phone">Phone Number</label>
+				<input class="input" type="tel" id="phone" name="phone" placeholder="+91 9999999999" required />
+				<label class="label" for="password">Password</label>
+				<input class="input" type="password" id="password" name="password" placeholder="Enter password" required />
+				<label class="label" for="initialKey">Encryption Key (optional)</label>
+				<input class="input" type="text" id="initialKey" name="initialKey" placeholder="Paste key to decrypt after login" />
+				<div class="flex gap-10 mt-10">
+					<button class="btn" type="submit">Login</button>
+					<a class="btn secondary" href="register.html">Create Receiver Account</a>
+					<a class="btn ghost" href="decrypt.html">Go to Decrypt</a>
+				</div>
+				<div class="help" data-error style="display:none; color: var(--danger); margin-top: 10px;"></div>
+			</form>
+ 		</div>
+ 	</main>
+
+ 	<footer class="footer"><div class="container">© <span id="year"></span> SMS Encryption</div></footer>
+ 	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+ </body>
+ </html>
+
+

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>SMS Encryption - Secure Your Messages</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+	<nav class="navbar">
+		<div class="container nav-wrap">
+			<a href="index.html" class="brand">
+				<div class="logo"></div>
+				<span>SMS Encryption</span>
+			</a>
+			<div class="nav-links">
+				<button class="btn ghost" data-logout style="display:none">Logout</button>
+			</div>
+		</div>
+	</nav>
+
+	<header class="hero container" id="landingHeader">
+		<div class="hero-content">
+			<h1 class="m-0">Secure Your SMS Messages with Military-Grade Encryption</h1>
+			<p class="lead">Protect your sensitive communications with AES-256 encryption. Bank-level security for your text messages.</p>
+			<div class="cta">
+				<a class="btn" href="register.html">Get Started</a>
+				<a class="btn secondary" href="about.html">Learn More</a>
+			</div>
+		</div>
+	</header>
+
+	<header class="hero container" id="senderDashboard" style="display:none;">
+		<h1 class="m-0">Dashboard</h1>
+		<p class="lead">View your recent messaging activity</p>
+		<span data-greeting class="help"></span>
+	</header>
+
+	<header class="hero container" id="receiverDashboard" style="display:none;">
+		<h1 class="m-0">Receiver Dashboard</h1>
+		<p class="lead">View your received messages</p>
+		<span data-greeting class="help"></span>
+	</header>
+
+	<section class="container section" id="senderMessagesSection" style="display:none;">
+		<h2>Recent Activity</h2>
+		<div class="card">
+			<table class="table" data-messages>
+				<thead data-messages-header>
+					<tr><th>Time</th><th>Sender</th><th>Receiver</th><th>Sender Status</th><th>Receiver Status</th><th>Encryption Key</th></tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="container section" id="receiverMessagesSection" style="display:none;">
+		<h2>Received Messages</h2>
+		<div class="card">
+			<table class="table" data-messages>
+				<thead data-messages-header>
+					<tr><th>Time</th><th>Sender</th><th>Encryption Key</th></tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="container section" id="landingContent">
+		<h2>Why Choose SMS Encryption?</h2>
+		<p class="desc">Advanced security features for your peace of mind</p>
+		<div class="grid-3">
+			<div class="feature">
+				<h3>🔒 AES-256 Encryption</h3>
+				<p>Military-grade encryption ensures your messages are protected with the same standard used by banks and governments.</p>
+			</div>
+			<div class="feature">
+				<h3>🌍 Universal Compatibility</h3>
+				<p>Works with all mobile carriers worldwide. Send encrypted messages to any phone number, anywhere.</p>
+			</div>
+			<div class="feature">
+				<h3>👤 User-Friendly</h3>
+				<p>Simple, intuitive interface with powerful features. No technical knowledge required to secure your messages.</p>
+			</div>
+			<div class="feature">
+				<h3>📊 Message History</h3>
+				<p>Track all your encrypted and decrypted messages with comprehensive history and status tracking.</p>
+			</div>
+			<div class="feature">
+				<h3>🔑 Key Management</h3>
+				<p>Generate, manage, and rotate encryption keys with our secure key management system.</p>
+			</div>
+			<div class="feature">
+				<h3>⚡ Real-Time Delivery</h3>
+				<p>Instant delivery with real-time status updates. Know when your messages are sent and received.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2>How It Works</h2>
+		<p class="desc">Simple steps to secure messaging</p>
+		<div class="grid-4 grid-2">
+			<div class="step">
+				<div class="num">1</div>
+				<h3>Create Account</h3>
+				<p>Register with your email and create a secure account. Quick and easy setup process.</p>
+			</div>
+			<div class="step">
+				<div class="num">2</div>
+				<h3>Generate Keys</h3>
+				<p>Create AES-256 encryption keys for secure message transmission. Keys are securely stored.</p>
+			</div>
+			<div class="step">
+				<div class="num">3</div>
+				<h3>Send Messages</h3>
+				<p>Compose and send encrypted SMS messages to any phone number. Messages are encrypted before sending.</p>
+			</div>
+			<div class="step">
+				<div class="num">4</div>
+				<h3>Decrypt & Read</h3>
+				<p>Recipients use their private key to decrypt and read messages securely.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2>Security Features</h2>
+		<p class="desc">Bank-level security for SMS encryption</p>
+		<div class="grid-3">
+			<div class="feature">
+				<h3>🛡️ AES-256 Standard</h3>
+				<p>Meets modern cryptographic best practices. Industry-standard encryption algorithm.</p>
+			</div>
+			<div class="feature">
+				<h3>🔐 End-to-End Protection</h3>
+				<p>Only sender and recipient can read messages. No third-party access to your communications.</p>
+			</div>
+			<div class="feature">
+				<h3>🔑 Secure Key Generation</h3>
+				<p>Strong key generation using cryptographically secure random number generators.</p>
+			</div>
+			<div class="feature">
+				<h3>🌐 HTTPS Transport</h3>
+				<p>Encrypted transport for all communications. Your data is protected in transit.</p>
+			</div>
+			<div class="feature">
+				<h3>⏱️ Session Management</h3>
+				<p>Auto-logout for idle sessions. JWT-based authentication for secure access.</p>
+			</div>
+			<div class="feature">
+				<h3>📝 Auditability</h3>
+				<p>Comprehensive history and status tracking. Monitor all your encrypted communications.</p>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="container">© <span id="year"></span> SMS Encryption. All rights reserved.</div>
+	</footer>
+
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+	<script>
+		// Show role-specific dashboard content
+		(function() {
+			try {
+				const userStr = sessionStorage.getItem('sms_user');
+				if (userStr) {
+					const user = JSON.parse(userStr);
+					const role = user.role || 'SENDER';
+					
+					// Hide landing page content
+					document.getElementById('landingHeader').style.display = 'none';
+					document.getElementById('landingContent').style.display = 'none';
+					
+					if (role === 'ADMIN') {
+						// Redirect admin to admin dashboard
+						window.location.href = 'admin-dashboard.html';
+					} else if (role === 'RECEIVER') {
+						// Show receiver dashboard
+						document.getElementById('receiverDashboard').style.display = 'block';
+						document.getElementById('receiverMessagesSection').style.display = 'block';
+						// Load received messages for receiver
+						if (typeof loadRecentMessages === 'function') {
+							loadRecentMessages();
+							setInterval(loadRecentMessages, 5000);
+						}
+					} else {
+						// Show sender dashboard
+						document.getElementById('senderDashboard').style.display = 'block';
+						document.getElementById('senderMessagesSection').style.display = 'block';
+						// Load recent messages for sender
+						if (typeof loadRecentMessages === 'function') {
+							loadRecentMessages();
+							setInterval(loadRecentMessages, 5000);
+						}
+					}
+				}
+			} catch (error) {
+				console.error('Error checking user role:', error);
+			}
+		})();
+	</script>
+</body>
+</html>

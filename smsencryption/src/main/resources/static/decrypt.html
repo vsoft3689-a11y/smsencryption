@@ -1,0 +1,100 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+ 	<meta charset="UTF-8" />
+ 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ 	<title>Decrypt - SMS Encryption</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+ </head>
+ <body>
+ 	<nav class="navbar">
+		<div class="container nav-wrap">
+			<a href="index.html" class="brand"><div class="logo"></div><span>SMS Encryption</span></a>
+			<div class="nav-links">
+				<button class="btn ghost" data-logout style="display:none">Logout</button>
+			</div>
+		</div>
+ 	</nav>
+
+ 	<main class="container">
+		<div class="card form-card" style="max-width: 100%; width: 100%;">
+			<h2 class="m-0">Decrypt Message</h2>
+			<p class="desc">Provide the encryption key to decrypt messages from the received messages table below.</p>
+			<form class="form" data-form="decrypt" style="width: 100%; box-sizing: border-box;">
+				<div style="width: 100%; box-sizing: border-box;">
+					<label class="label" for="decMessageSelect">Select Message</label>
+					<select class="input" id="decMessageSelect" name="decMessageSelect" style="width: 100%; box-sizing: border-box; font-size: 1em; padding: 12px 14px; background: #0f1729; border: 2px solid #334155; color: #cbd5e1;">
+						<option value="" disabled selected style="color: #64748b; font-style: italic;">-- Please select a message from received messages below --</option>
+					</select>
+				</div>
+				<div style="width: 100%; box-sizing: border-box;">
+					<label class="label" for="decKey">Encryption Key</label>
+					<div class="flex gap-10" style="align-items: flex-end; width: 100%; box-sizing: border-box;">
+						<div style="flex: 1; min-width: 0;">
+							<input class="input" type="text" id="decKey" name="decKey" placeholder="Paste key provided by sender" style="width: 100%; box-sizing: border-box;" />
+						</div>
+						<button class="btn" type="submit" style="white-space: nowrap; flex-shrink: 0;">Decrypt Message</button>
+					</div>
+				</div>
+				<p class="help" style="margin-top: 5px;">Select a message above and enter or paste the encryption key, then click Decrypt.</p>
+				<div style="width: 100%; box-sizing: border-box;">
+					<label class="label" for="plainOut">Plaintext</label>
+					<textarea class="input" id="plainOut" data-plain-out rows="5" placeholder="Decrypted message will appear here after selecting a message and entering the key" readonly style="width: 100%; box-sizing: border-box; resize: vertical;"></textarea>
+				</div>
+			</form>
+		</div>
+
+		<div class="section">
+			<h2>Received Messages</h2>
+			<div class="card">
+				<table class="table" data-received>
+					<thead>
+						<tr><th>Time</th><th>From</th><th>To</th><th>Encryption Key</th><th>Action</th><th>Plaintext</th></tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+ 	</main>
+
+ 	<footer class="footer"><div class="container">© <span id="year"></span> SMS Encryption</div></footer>
+ 	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+	<script>
+		document.addEventListener('DOMContentLoaded', async function(){
+			// Check if view parameter is present (from Received SMS or Decrypted button)
+			const params = new URLSearchParams(location.search);
+			const view = params.get('view');
+			
+			if (view === 'received') {
+				// Hide the decrypt message form section
+				const decryptFormCard = document.querySelector('.form-card');
+				if (decryptFormCard) {
+					decryptFormCard.style.display = 'none';
+				}
+			} else if (view === 'decrypt') {
+				// Hide the received messages section
+				const receivedMessagesSection = document.querySelector('.section');
+				if (receivedMessagesSection) {
+					receivedMessagesSection.style.display = 'none';
+				}
+				
+				// If key provided via query, prefill
+				const key = params.get('key');
+				if (key){
+					document.getElementById('decKey').value = key;
+				}
+			} else {
+				// Default view - show both sections
+				// If key provided via query, prefill
+				const key = params.get('key');
+				if (key){
+					document.getElementById('decKey').value = key;
+				}
+			}
+		});
+	</script>
+ </body>
+ </html>
+
+

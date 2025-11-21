@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>SMS Encryption - About Us</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+	<nav class="navbar">
+		<div class="container nav-wrap">
+			<a href="index.html" class="brand">
+				<div class="logo"></div>
+				<span>SMS Encryption</span>
+			</a>
+			<div class="nav-links">
+				<a data-nav href="index.html">Home</a>
+				<a data-nav href="login.html" data-login>Login</a>
+				<a data-nav href="register.html" data-register>Register</a>
+			</div>
+		</div>
+	</nav>
+
+	<header class="hero container">
+		<div class="hero-content" style="text-align: center;">
+			<h1 class="m-0">About SMS Encryption</h1>
+			<p class="lead">Bank-Level Security for Your Text Messages</p>
+		</div>
+	</header>
+
+	<section class="container section">
+		<div class="card">
+			<h2>What is SMS Encryption?</h2>
+			<p style="color: var(--muted); line-height: 1.8; margin-top: 12px;">
+				SMS Encryption is a cutting-edge platform designed to provide military-grade security for your text messages. 
+				In an era where digital privacy is paramount, our application ensures that your sensitive communications remain 
+				protected from unauthorized access. Using AES-256 encryption, the same standard employed by financial institutions 
+				and government agencies, we transform your plain text messages into encrypted data that can only be decrypted by 
+				authorized recipients.
+			</p>
+			<p style="color: var(--muted); line-height: 1.8; margin-top: 16px;">
+				Our platform addresses the critical need for secure communication in both personal and professional contexts. 
+				Whether you're sharing confidential business information, personal details, or sensitive data, SMS Encryption 
+				provides a robust solution that combines ease of use with uncompromising security standards.
+			</p>
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2>Our Encryption Technology</h2>
+		<p class="desc">Advanced cryptographic methods for maximum security</p>
+		<div class="grid-3">
+			<div class="feature">
+				<h3>🔐 AES-256 Algorithm</h3>
+				<p>The Advanced Encryption Standard with 256-bit keys provides exceptional security. This symmetric encryption 
+				algorithm is widely recognized as the gold standard in cryptography, offering protection against both current 
+				and future computational threats.</p>
+			</div>
+			<div class="feature">
+				<h3>🔄 CBC Mode with PKCS5 Padding</h3>
+				<p>We utilize Cipher Block Chaining (CBC) mode combined with PKCS5 padding to ensure secure encryption of 
+				variable-length messages. This mode prevents patterns in encrypted data, making cryptanalysis significantly more difficult.</p>
+			</div>
+			<div class="feature">
+				<h3>🔑 Secure Key Management</h3>
+				<p>Our key generation system uses cryptographically secure random number generators to create unique encryption keys. 
+				Keys are stored securely and can be rotated regularly to maintain optimal security levels.</p>
+			</div>
+			<div class="feature">
+				<h3>🛡️ Initialization Vectors (IV)</h3>
+				<p>Each encryption operation uses a unique Initialization Vector, ensuring that identical plaintext messages 
+				produce different ciphertext. This prevents pattern analysis and enhances overall security.</p>
+			</div>
+			<div class="feature">
+				<h3>🔒 End-to-End Protection</h3>
+				<p>Messages are encrypted on the sender's side before transmission and can only be decrypted by the intended 
+				recipient using the corresponding decryption key. This ensures complete privacy throughout the communication process.</p>
+			</div>
+			<div class="feature">
+				<h3>🌐 Secure Transport Layer</h3>
+				<p>All communications between your device and our servers are protected using HTTPS/TLS protocols, providing 
+				an additional layer of security during data transmission.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2>Key Features of SMS Encryption</h2>
+		<p class="desc">Comprehensive security and usability features</p>
+		<div class="grid-3">
+			<div class="feature">
+				<h3>📱 Universal SMS Support</h3>
+				<p>Send encrypted messages to any phone number worldwide. Our platform works seamlessly with all major mobile 
+				carriers and network providers, ensuring compatibility regardless of your location or service provider.</p>
+			</div>
+			<div class="feature">
+				<h3>👥 User Authentication</h3>
+				<p>JWT-based authentication system ensures secure access to your account. Passwords are hashed using BCrypt, 
+				providing protection against common attack vectors including rainbow table attacks.</p>
+			</div>
+			<div class="feature">
+				<h3>📊 Message Tracking</h3>
+				<p>Comprehensive message history allows you to track all sent and received encrypted messages. Monitor delivery 
+				status, view timestamps, and maintain a complete audit trail of your communications.</p>
+			</div>
+			<div class="feature">
+				<h3>🔄 Key Rotation</h3>
+				<p>Regularly rotate your encryption keys to maintain optimal security. Our system supports multiple active keys 
+				and allows you to deactivate old keys while maintaining access to historical messages.</p>
+			</div>
+			<div class="feature">
+				<h3>⚡ Real-Time Status Updates</h3>
+				<p>Receive instant notifications about message delivery status. Track when messages are sent, delivered, and 
+				decrypted, providing complete visibility into your communication flow.</p>
+			</div>
+			<div class="feature">
+				<h3>🎨 Modern User Interface</h3>
+				<p>Beautiful, responsive design that works seamlessly across desktop and mobile devices. Intuitive navigation 
+				and user-friendly controls make secure messaging accessible to everyone.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2>How SMS Encryption Works</h2>
+		<p class="desc">Understanding the encryption and decryption process</p>
+		<div class="grid-2">
+			<div class="card">
+				<h3 style="margin: 0 0 12px;">Encryption Process</h3>
+				<ol style="color: var(--muted); line-height: 2; padding-left: 20px;">
+					<li>User composes a message and selects or generates an encryption key</li>
+					<li>The plaintext message is processed through the AES-256 encryption algorithm</li>
+					<li>A unique Initialization Vector (IV) is generated for this encryption</li>
+					<li>The message is encrypted using CBC mode with PKCS5 padding</li>
+					<li>The encrypted ciphertext is stored along with metadata</li>
+					<li>The encrypted message is transmitted securely via HTTPS</li>
+					<li>Delivery status is tracked and updated in real-time</li>
+				</ol>
+			</div>
+			<div class="card">
+				<h3 style="margin: 0 0 12px;">Decryption Process</h3>
+				<ol style="color: var(--muted); line-height: 2; padding-left: 20px;">
+					<li>Recipient receives notification of encrypted message</li>
+					<li>Recipient authenticates and accesses the decryption interface</li>
+					<li>The encrypted ciphertext and IV are retrieved from secure storage</li>
+					<li>Recipient provides the correct decryption key</li>
+					<li>The AES-256 decryption algorithm processes the ciphertext</li>
+					<li>CBC mode decryption with PKCS5 unpadding is applied</li>
+					<li>The original plaintext message is displayed to the authorized recipient</li>
+				</ol>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section">
+		<h2>Security Best Practices</h2>
+		<p class="desc">Recommendations for maintaining secure communications</p>
+		<div class="grid-3">
+			<div class="feature">
+				<h3>🔑 Key Security</h3>
+				<p>Never share your encryption keys through insecure channels. Store keys securely and use different keys 
+				for different communication contexts. Regularly rotate keys to maintain security.</p>
+			</div>
+			<div class="feature">
+				<h3>🔐 Strong Passwords</h3>
+				<p>Use complex, unique passwords for your account. Combine uppercase, lowercase, numbers, and special characters. 
+				Consider using a password manager to generate and store secure passwords.</p>
+			</div>
+			<div class="feature">
+				<h3>⏱️ Session Management</h3>
+				<p>Always log out when finished using the application, especially on shared devices. Our system includes 
+				automatic session timeout for enhanced security.</p>
+			</div>
+			<div class="feature">
+				<h3>🌐 Secure Networks</h3>
+				<p>Avoid using public Wi-Fi networks when accessing sensitive encrypted messages. Use trusted, secure networks 
+				to prevent potential interception of your communications.</p>
+			</div>
+			<div class="feature">
+				<h3>📱 Device Security</h3>
+				<p>Keep your devices updated with the latest security patches. Use device encryption and screen locks to 
+				protect access to your SMS Encryption account.</p>
+			</div>
+			<div class="feature">
+				<h3>🔄 Regular Updates</h3>
+				<p>Stay informed about security updates and best practices. Regularly review your message history and 
+				key management settings to ensure optimal security configuration.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section">
+		<div class="card" style="background: linear-gradient(135deg, rgba(79, 140, 255, 0.1), rgba(38, 230, 164, 0.1)); border-color: var(--primary);">
+			<h2 style="margin: 0 0 12px;">Our Commitment to Security</h2>
+			<p style="color: var(--muted); line-height: 1.8; margin: 0;">
+				At SMS Encryption, we are committed to providing the highest level of security for your communications. 
+				Our platform is built on industry-standard cryptographic principles and undergoes regular security assessments. 
+				We understand that your privacy is paramount, and we continuously work to enhance our security measures to 
+				protect your sensitive information. Trust SMS Encryption for secure, reliable, and user-friendly encrypted messaging.
+			</p>
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="container">© <span id="year"></span> SMS Encryption. All rights reserved.</div>
+	</footer>
+
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+</body>
+</html>

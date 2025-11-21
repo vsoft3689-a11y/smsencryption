@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Receiver Registration - SMS Encryption</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+	<nav class="navbar">
+		<div class="container nav-wrap">
+			<a href="index.html" class="brand"><div class="logo"></div><span>SMS Encryption</span></a>
+			<div class="nav-links">
+				<a data-nav href="login.html" data-login>Login</a>
+				<a data-nav href="register.html" data-register>Register</a>
+				<a data-nav href="receiver-login.html">Receiver Login</a>
+				<a data-nav href="index.html">Dashboard</a>
+				<a data-nav href="send-sms.html">Send SMS</a>
+				<a data-nav href="encryption.html">Encryption</a>
+				<a data-nav href="decrypt.html">Decrypt</a>
+				<button class="btn ghost" data-logout style="display:none">Logout</button>
+			</div>
+		</div>
+	</nav>
+
+	<main class="container">
+		<div class="card form-card">
+			<h2 class="m-0">Create Receiver Account</h2>
+			<p class="desc">Create a receiver account to receive and decrypt encrypted messages sent to your phone number.</p>
+			<form class="form" data-form="receiver-register">
+				<label class="label" for="phone">Phone Number</label>
+				<input class="input" type="tel" id="phone" name="phone" placeholder="+91 9999999999" required />
+				<label class="label" for="password">Password</label>
+				<input class="input" type="password" id="password" name="password" placeholder="Enter a secure password" required />
+				<label class="label" for="confirmPassword">Confirm Password</label>
+				<input class="input" type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required />
+				<div class="flex gap-10 mt-10">
+					<button class="btn" type="submit">Create Account</button>
+					<a class="btn secondary" href="receiver-login.html">Already have account? Login</a>
+				</div>
+				<div class="help" data-error style="display:none; color: var(--danger);"></div>
+				<p class="help">After creating your account, you can login and decrypt messages sent to your phone number.</p>
+			</form>
+		</div>
+	</main>
+
+	<footer class="footer"><div class="container">© <span id="year"></span> SMS Encryption</div></footer>
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+</body>
+</html>
+

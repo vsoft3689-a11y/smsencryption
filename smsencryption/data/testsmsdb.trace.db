@@ -1,0 +1,18 @@
+2025-11-17 22:53:33.117996+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.created_at,u1_0.email,u1_0.first_name,u1_0.is_active,u1_0.last_name,u1_0.password,u1_0.phone,u1_0.role,u1_0.updated_at from users u1_0 where u1_0.email=? [42104-232]
+2025-11-17 23:01:43.123124+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id from users u1_0 where u1_0.email=? fetch first ? rows only [42104-232]
+2025-11-18 07:55:36.188552+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.created_at,u1_0.email,u1_0.first_name,u1_0.is_active,u1_0.last_name,u1_0.password,u1_0.phone,u1_0.role,u1_0.updated_at from users u1_0 where u1_0.email=? [42104-232]
+2025-11-18 07:56:27.422894+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.created_at,u1_0.email,u1_0.first_name,u1_0.is_active,u1_0.last_name,u1_0.password,u1_0.phone,u1_0.role,u1_0.updated_at from users u1_0 where u1_0.email=? [42104-232]
+2025-11-18 08:00:35.006990+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.created_at,u1_0.email,u1_0.first_name,u1_0.is_active,u1_0.last_name,u1_0.password,u1_0.phone,u1_0.role,u1_0.updated_at from users u1_0 where u1_0.email=? [42104-232]
+2025-11-18 08:00:56.782460+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.created_at,u1_0.email,u1_0.first_name,u1_0.is_active,u1_0.last_name,u1_0.password,u1_0.phone,u1_0.role,u1_0.updated_at from users u1_0 where u1_0.email=? [42104-232]

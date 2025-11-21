@@ -1,0 +1,317 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+ 	<meta charset="UTF-8" />
+ 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login - SMS Encryption</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+	<style>
+		@media (max-width: 640px) {
+			.role-option {
+				padding: 12px !important;
+			}
+			.role-option > div:first-child {
+				font-size: 20px !important;
+			}
+		}
+	</style>
+</head>
+ <body>
+	<nav class="navbar">
+		<div class="container nav-wrap">
+			<a href="index.html" class="brand"><div class="logo"></div><span>SMS Encryption</span></a>
+			<div class="nav-links">
+				<a data-nav href="index.html">Home</a>
+				<a data-nav href="about.html">About Us</a>
+			</div>
+		</div>
+	</nav>
+
+	<main class="container">
+		<div class="card form-card">
+			<h2 class="m-0">Login</h2>
+			<p class="desc">Select your role and sign in to continue</p>
+			
+			<!-- Role Selection -->
+			<div style="margin-bottom: 24px;">
+				<label class="label">Select Role <span style="color: var(--danger)">*</span></label>
+				<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+					<label class="role-option" data-role="SENDER" style="padding: 16px; border: 2px solid var(--border); border-radius: 12px; background: #0f1729; cursor: pointer; transition: all 0.2s ease; text-align: center;">
+						<input type="radio" name="loginRole" value="SENDER" checked style="display: none;" />
+						<div style="font-size: 24px; margin-bottom: 8px;">📤</div>
+						<div style="font-weight: 600; margin-bottom: 4px;">Sender</div>
+						<div style="font-size: 12px; color: var(--muted);">Send encrypted SMS</div>
+					</label>
+					<label class="role-option" data-role="RECEIVER" style="padding: 16px; border: 2px solid var(--border); border-radius: 12px; background: #0f1729; cursor: pointer; transition: all 0.2s ease; text-align: center;">
+						<input type="radio" name="loginRole" value="RECEIVER" style="display: none;" />
+						<div style="font-size: 24px; margin-bottom: 8px;">📥</div>
+						<div style="font-weight: 600; margin-bottom: 4px;">Receiver</div>
+						<div style="font-size: 12px; color: var(--muted);">Receive & decrypt</div>
+					</label>
+					<label class="role-option" data-role="ADMIN" style="padding: 16px; border: 2px solid var(--border); border-radius: 12px; background: #0f1729; cursor: pointer; transition: all 0.2s ease; text-align: center;">
+						<input type="radio" name="loginRole" value="ADMIN" style="display: none;" />
+						<div style="font-size: 24px; margin-bottom: 8px;">👑</div>
+						<div style="font-weight: 600; margin-bottom: 4px;">Admin</div>
+						<div style="font-size: 12px; color: var(--muted);">Manage system</div>
+					</label>
+				</div>
+				<div id="adminCredentials" style="margin-top: 12px; padding: 12px; background: rgba(255, 102, 124, 0.1); border: 1px solid var(--border); border-radius: 8px; display: none;">
+					<div style="font-size: 12px; color: var(--muted);">
+						<strong>Default Admin Credentials:</strong><br>
+						Username: <code style="background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">admin</code><br>
+						Password: <code style="background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">admin123</code>
+					</div>
+				</div>
+			</div>
+			
+			<form class="form" id="loginForm" onsubmit="return false;">
+				<div id="loginFieldContainer">
+					<label class="label" for="loginInput" id="loginLabel">Email</label>
+					<input class="input" type="text" id="loginInput" name="loginInput" placeholder="you@example.com" autocomplete="username" />
+				</div>
+				<label class="label" for="password">Password</label>
+				<input class="input" type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" />
+				<button class="btn mt-10" type="button" id="loginSubmitBtn" onclick="handleLoginClick()">Login</button>
+				<div class="help" data-error style="display:none; color: var(--danger); margin-top: 10px; background-color: rgba(255, 102, 124, 0.1); padding: 10px; border-radius: 4px; border: 1px solid var(--danger);"></div>
+				<p class="help">No account? <a href="register.html">Create one</a>.</p>
+			</form>
+		</div>
+	</main>
+
+ 	<footer class="footer"><div class="container">© <span id="year"></span> SMS Encryption</div></footer>
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+	<script>
+		// Role selection handler - simplified approach
+		(function() {
+			const roleOptions = document.querySelectorAll('.role-option');
+			const adminCredentials = document.getElementById('adminCredentials');
+			const loginInput = document.getElementById('loginInput');
+			const loginLabel = document.getElementById('loginLabel');
+			const passwordInput = document.getElementById('password');
+			
+			// Store current role in a data attribute for easy access
+			document.body.setAttribute('data-login-role', 'SENDER');
+			
+			roleOptions.forEach(option => {
+				option.addEventListener('click', function() {
+					// Remove selected class from all options
+					roleOptions.forEach(opt => {
+						opt.style.borderColor = 'var(--border)';
+						opt.style.background = '#0f1729';
+					});
+					
+					// Add selected class to clicked option
+					this.style.borderColor = 'var(--primary)';
+					this.style.background = 'rgba(79, 140, 255, 0.15)';
+					
+					// Check the radio button
+					const radio = this.querySelector('input[type="radio"]');
+					if (radio) {
+						radio.checked = true;
+						// Store role in body attribute for easy access
+						document.body.setAttribute('data-login-role', radio.value);
+					}
+					
+					// Update login field based on role
+					const role = this.getAttribute('data-role');
+					if (role === 'ADMIN') {
+						adminCredentials.style.display = 'none';
+						loginLabel.textContent = 'Username';
+						loginInput.type = 'text';
+						loginInput.placeholder = 'admin';
+						loginInput.value = ''; // Clear field
+						setTimeout(() => loginInput.focus(), 100);
+					} else {
+						adminCredentials.style.display = 'none';
+						loginLabel.textContent = 'Email';
+						loginInput.type = 'email';
+						loginInput.placeholder = 'you@example.com';
+						loginInput.value = ''; // Clear field
+						setTimeout(() => loginInput.focus(), 100);
+					}
+				});
+			});
+			
+			// Add input listeners to track values in real-time
+			if (loginInput) {
+				loginInput.addEventListener('input', function() {
+					console.log('Login field changed, new value:', this.value);
+				});
+			}
+			
+			if (passwordInput) {
+				passwordInput.addEventListener('input', function() {
+					console.log('Password field changed, length:', this.value.length);
+				});
+			}
+			
+			// Set initial state for SENDER
+			if (roleOptions[0]) {
+				roleOptions[0].style.borderColor = 'var(--primary)';
+				roleOptions[0].style.background = 'rgba(79, 140, 255, 0.15)';
+			}
+		})();
+		
+		// Simple direct login handler
+		async function handleLoginClick() {
+			console.log('=== LOGIN BUTTON CLICKED ===');
+			
+			// Get role
+			const roleRadio = document.querySelector('input[name="loginRole"]:checked');
+			const selectedRole = roleRadio ? roleRadio.value : 'SENDER';
+			console.log('Selected role:', selectedRole);
+			
+			// Get values directly
+			const loginInput = document.getElementById('loginInput');
+			const passwordInput = document.getElementById('password');
+			
+			if (!loginInput || !passwordInput) {
+				alert('Form fields not found!');
+				return;
+			}
+			
+			let email = loginInput.value.trim();
+			const password = passwordInput.value;
+			
+			console.log('Email/Username (raw):', email);
+			console.log('Password length:', password.length);
+			
+			if (!email || !password) {
+				const errorDiv = document.querySelector('[data-error]');
+				if (errorDiv) {
+					errorDiv.textContent = 'Please enter both ' + (selectedRole === 'ADMIN' ? 'username' : 'email') + ' and password.';
+					errorDiv.style.display = 'block';
+				} else {
+					alert('Please enter both ' + (selectedRole === 'ADMIN' ? 'username' : 'email') + ' and password.');
+				}
+				return;
+			}
+			
+			// For admin, if they typed "admin", keep it as is (backend will handle it)
+			// For sender/receiver, validate email format
+			if (selectedRole !== 'ADMIN') {
+				const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!emailRegex.test(email)) {
+					const errorDiv = document.querySelector('[data-error]');
+					if (errorDiv) {
+						errorDiv.textContent = 'Please enter a valid email address.';
+						errorDiv.style.display = 'block';
+					} else {
+						alert('Please enter a valid email address.');
+					}
+					return;
+				}
+			}
+			
+			// Disable button
+			const btn = document.getElementById('loginSubmitBtn');
+			const originalText = btn.textContent;
+			btn.disabled = true;
+			btn.textContent = 'Logging in...';
+			
+			// Prepare data
+			const data = {
+				email: email,
+				password: password
+			};
+			
+			console.log('Sending data:', JSON.stringify(data));
+			
+			try {
+				// Ensure data is valid JSON
+				const jsonData = JSON.stringify(data);
+				console.log('JSON data to send:', jsonData);
+				console.log('Data type check - email:', typeof data.email, 'password:', typeof data.password);
+				
+				const response = await fetch('/api/auth/login', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json; charset=UTF-8',
+						'Accept': 'application/json'
+					},
+					body: jsonData
+				});
+				
+				console.log('Response status:', response.status);
+				
+				const responseText = await response.text();
+				console.log('Response text:', responseText);
+				
+				if (response.ok) {
+					try {
+						const result = JSON.parse(responseText);
+						console.log('Login successful:', result);
+						
+						// Store user data
+						if (typeof setUser === 'function') {
+							setUser({
+								id: result.id,
+								firstName: result.firstName,
+								lastName: result.lastName,
+								email: result.email,
+								phone: result.phone,
+								role: result.role || 'SENDER'
+							});
+						} else {
+							sessionStorage.setItem('sms_user', JSON.stringify({
+								id: result.id,
+								firstName: result.firstName,
+								lastName: result.lastName,
+								email: result.email,
+								phone: result.phone,
+								role: result.role || 'SENDER'
+							}));
+						}
+						
+						// Store token
+						if (result.token) {
+							if (typeof setToken === 'function') {
+								setToken(result.token);
+							} else {
+								sessionStorage.setItem('sms_token', result.token);
+							}
+						}
+						
+						// Redirect based on role
+						const role = result.role || 'SENDER';
+						if (role === 'ADMIN') {
+							window.location.href = 'admin-dashboard.html';
+						} else if (role === 'RECEIVER') {
+							window.location.href = 'index.html';
+						} else {
+							window.location.href = 'index.html';
+						}
+					} catch (parseError) {
+						console.error('Error parsing response:', parseError);
+						alert('Login successful but error parsing response. Redirecting...');
+						window.location.href = 'index.html';
+					}
+				} else {
+					const errorDiv = document.querySelector('[data-error]');
+					if (errorDiv) {
+						errorDiv.textContent = responseText || 'Login failed. Please check your credentials.';
+						errorDiv.style.display = 'block';
+					} else {
+						alert('Login failed: ' + (responseText || 'Invalid credentials'));
+					}
+					btn.disabled = false;
+					btn.textContent = originalText;
+				}
+			} catch (error) {
+				console.error('Login error:', error);
+				const errorDiv = document.querySelector('[data-error]');
+				if (errorDiv) {
+					errorDiv.textContent = 'Network error. Please try again.';
+					errorDiv.style.display = 'block';
+				} else {
+					alert('Network error: ' + error.message);
+				}
+				btn.disabled = false;
+				btn.textContent = originalText;
+			}
+		}
+	</script>
+</body>
+</html>
+

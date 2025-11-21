@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Register - SMS Encryption</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+	<style>
+		.account-type-selector {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px;
+			margin-bottom: 20px;
+		}
+		.account-type-option {
+			padding: 20px;
+			border: 2px solid var(--border);
+			border-radius: 12px;
+			background: #0f1729;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			text-align: center;
+		}
+		.account-type-option:hover {
+			border-color: var(--primary);
+			background: rgba(79, 140, 255, 0.1);
+			transform: translateY(-2px);
+		}
+		.account-type-option.selected {
+			border-color: var(--primary);
+			background: linear-gradient(135deg, rgba(79, 140, 255, 0.2), rgba(38, 230, 164, 0.1));
+			box-shadow: 0 4px 12px rgba(79, 140, 255, 0.3);
+		}
+		.account-type-option input[type="radio"] {
+			display: none;
+		}
+		.account-type-option .icon {
+			font-size: 32px;
+			margin-bottom: 8px;
+		}
+		.account-type-option h3 {
+			margin: 0 0 6px;
+			font-size: 18px;
+		}
+		.account-type-option p {
+			margin: 0;
+			color: var(--muted);
+			font-size: 13px;
+		}
+		.form-field {
+			animation: slideIn 0.3s ease;
+		}
+		@keyframes slideIn {
+			from {
+				opacity: 0;
+				transform: translateY(-10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+		.password-strength {
+			margin-top: 6px;
+			height: 4px;
+			background: var(--border);
+			border-radius: 2px;
+			overflow: hidden;
+		}
+		.password-strength-bar {
+			height: 100%;
+			transition: width 0.3s ease, background-color 0.3s ease;
+			width: 0%;
+		}
+		.password-strength.weak .password-strength-bar {
+			width: 33%;
+			background: var(--danger);
+		}
+		.password-strength.medium .password-strength-bar {
+			width: 66%;
+			background: var(--warning);
+		}
+		.password-strength.strong .password-strength-bar {
+			width: 100%;
+			background: var(--accent);
+		}
+		.real-time-feedback {
+			font-size: 12px;
+			margin-top: 4px;
+			min-height: 16px;
+		}
+		.real-time-feedback.valid {
+			color: var(--accent);
+		}
+		.real-time-feedback.invalid {
+			color: var(--danger);
+		}
+		.input:focus {
+			border-color: var(--primary);
+			box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.25);
+		}
+		.input.valid {
+			border-color: var(--accent);
+		}
+		.input.invalid {
+			border-color: var(--danger);
+		}
+		@media (max-width: 640px) {
+			.account-type-selector {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<nav class="navbar">
+		<div class="container nav-wrap">
+			<a href="index.html" class="brand">
+				<div class="logo"></div>
+				<span>SMS Encryption</span>
+			</a>
+			<div class="nav-links">
+				<a data-nav href="login.html" data-login>Login</a>
+				<a data-nav href="register.html" class="active" data-register>Register</a>
+				<a data-nav href="about.html">About Us</a>
+				<button class="btn ghost" data-logout style="display:none">Logout</button>
+			</div>
+		</div>
+	</nav>
+
+	<main class="container">
+		<div class="card form-card">
+			<h2 class="m-0">Create Your Account</h2>
+			<p class="desc">Choose your account type and start securing your messages</p>
+			
+			<form class="form" data-form="register" method="post" action="javascript:void(0);">
+				<!-- Account Type Selection -->
+				<label class="label">Account Type <span style="color: var(--danger)">*</span></label>
+				<div class="account-type-selector">
+					<label class="account-type-option" data-account-type="SENDER">
+						<input type="radio" name="accountType" value="SENDER" required />
+						<div class="icon">📤</div>
+						<h3>Sender</h3>
+						<p>Send encrypted SMS messages</p>
+					</label>
+					<label class="account-type-option" data-account-type="RECEIVER">
+						<input type="radio" name="accountType" value="RECEIVER" required />
+						<div class="icon">📥</div>
+						<h3>Receiver</h3>
+						<p>Receive and decrypt messages</p>
+					</label>
+				</div>
+				
+				<!-- Name Fields -->
+				<div class="row form-field">
+					<div>
+						<label class="label" for="firstName">First Name <span style="color: var(--danger)">*</span></label>
+						<input class="input" type="text" id="firstName" name="firstName" required 
+							placeholder="John" autocomplete="given-name" />
+						<div class="real-time-feedback" data-feedback="firstName"></div>
+					</div>
+					<div>
+						<label class="label" for="lastName">Last Name <span style="color: var(--danger)">*</span></label>
+						<input class="input" type="text" id="lastName" name="lastName" required 
+							placeholder="Doe" autocomplete="family-name" />
+						<div class="real-time-feedback" data-feedback="lastName"></div>
+					</div>
+				</div>
+				
+				<!-- Email Field -->
+				<div class="form-field">
+					<label class="label" for="email">Email Address <span style="color: var(--danger)">*</span></label>
+					<input class="input" type="email" id="email" name="email" required 
+						placeholder="you@example.com" autocomplete="email" />
+					<div class="real-time-feedback" data-feedback="email"></div>
+				</div>
+				
+				<!-- Phone Field -->
+				<div class="form-field">
+					<label class="label" for="phone">Phone Number <span style="color: var(--danger)">*</span></label>
+					<input class="input" type="tel" id="phone" name="phone" required 
+						placeholder="+91 9999999999" autocomplete="tel" />
+					<div class="real-time-feedback" data-feedback="phone"></div>
+				</div>
+				
+				<!-- Password Field -->
+				<div class="form-field">
+					<label class="label" for="password">Password <span style="color: var(--danger)">*</span></label>
+					<input class="input" type="password" id="password" name="password" required 
+						placeholder="••••••••" minlength="6" autocomplete="new-password" />
+					<div class="password-strength" id="passwordStrength">
+						<div class="password-strength-bar"></div>
+					</div>
+					<div class="real-time-feedback" data-feedback="password"></div>
+				</div>
+				
+				<!-- Confirm Password Field -->
+				<div class="form-field">
+					<label class="label" for="confirmPassword">Confirm Password <span style="color: var(--danger)">*</span></label>
+					<input class="input" type="password" id="confirmPassword" name="confirmPassword" required 
+						placeholder="••••••••" minlength="6" autocomplete="new-password" />
+					<div class="real-time-feedback" data-feedback="confirmPassword"></div>
+				</div>
+				
+				<button class="btn mt-10" type="submit" id="submitBtn">
+					<span id="submitText">Create Account</span>
+					<span id="submitLoader" style="display:none;">⏳ Registering...</span>
+				</button>
+				
+				<div class="help" data-error style="display:none; color: var(--danger); margin-top: 10px; background-color: rgba(255, 102, 124, 0.1); padding: 10px; border-radius: 4px; border: 1px solid var(--danger);"></div>
+				
+				<p class="help">Already have an account? <a href="login.html">Login here</a>.</p>
+			</form>
+		</div>
+	</main>
+
+	<footer class="footer">
+		<div class="container">© <span id="year"></span> SMS Encryption. All rights reserved.</div>
+	</footer>
+	
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+	<script>
+		// Real-time form validation and UX enhancements
+		(function() {
+			const form = document.querySelector('[data-form="register"]');
+			if (!form) return;
+			
+			const accountTypeOptions = document.querySelectorAll('.account-type-option');
+			const firstName = document.getElementById('firstName');
+			const lastName = document.getElementById('lastName');
+			const email = document.getElementById('email');
+			const phone = document.getElementById('phone');
+			const password = document.getElementById('password');
+			const confirmPassword = document.getElementById('confirmPassword');
+			const submitBtn = document.getElementById('submitBtn');
+			const submitText = document.getElementById('submitText');
+			const submitLoader = document.getElementById('submitLoader');
+			
+			// Account type selection
+			accountTypeOptions.forEach(option => {
+				option.addEventListener('click', function() {
+					accountTypeOptions.forEach(opt => opt.classList.remove('selected'));
+					this.classList.add('selected');
+					const radio = this.querySelector('input[type="radio"]');
+					if (radio) radio.checked = true;
+				});
+			});
+			
+			// Real-time validation functions
+			function validateName(name, value) {
+				const feedback = document.querySelector(`[data-feedback="${name}"]`);
+				if (!value.trim()) {
+					showFeedback(feedback, '', '');
+					return false;
+				}
+				if (value.trim().length < 2) {
+					showFeedback(feedback, 'Name must be at least 2 characters', 'invalid');
+					return false;
+				}
+				if (!/^[a-zA-Z\s'-]+$/.test(value)) {
+					showFeedback(feedback, 'Name can only contain letters, spaces, hyphens, and apostrophes', 'invalid');
+					return false;
+				}
+				showFeedback(feedback, '✓ Valid', 'valid');
+				return true;
+			}
+			
+			function validateEmail(value) {
+				const feedback = document.querySelector('[data-feedback="email"]');
+				if (!value.trim()) {
+					showFeedback(feedback, '', '');
+					return false;
+				}
+				const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!emailRegex.test(value)) {
+					showFeedback(feedback, 'Please enter a valid email address', 'invalid');
+					return false;
+				}
+				showFeedback(feedback, '✓ Valid email', 'valid');
+				return true;
+			}
+			
+			function validatePhone(value) {
+				const feedback = document.querySelector('[data-feedback="phone"]');
+				if (!value.trim()) {
+					showFeedback(feedback, '', '');
+					return false;
+				}
+				const phoneRegex = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/;
+				if (!phoneRegex.test(value.replace(/\s/g, ''))) {
+					showFeedback(feedback, 'Please enter a valid phone number', 'invalid');
+					return false;
+				}
+				showFeedback(feedback, '✓ Valid phone number', 'valid');
+				return true;
+			}
+			
+			function validatePassword(value) {
+				const feedback = document.querySelector('[data-feedback="password"]');
+				const strengthBar = document.getElementById('passwordStrength');
+				
+				if (!value) {
+					showFeedback(feedback, '', '');
+					strengthBar.className = 'password-strength';
+					return false;
+				}
+				
+				if (value.length < 6) {
+					showFeedback(feedback, 'Password must be at least 6 characters', 'invalid');
+					strengthBar.className = 'password-strength';
+					return false;
+				}
+				
+				// Calculate strength
+				let strength = 0;
+				if (value.length >= 6) strength++;
+				if (value.length >= 8) strength++;
+				if (/[a-z]/.test(value) && /[A-Z]/.test(value)) strength++;
+				if (/\d/.test(value)) strength++;
+				if (/[^a-zA-Z\d]/.test(value)) strength++;
+				
+				if (strength <= 2) {
+					strengthBar.className = 'password-strength weak';
+					showFeedback(feedback, 'Weak password', 'invalid');
+				} else if (strength <= 3) {
+					strengthBar.className = 'password-strength medium';
+					showFeedback(feedback, 'Medium strength', 'valid');
+				} else {
+					strengthBar.className = 'password-strength strong';
+					showFeedback(feedback, 'Strong password', 'valid');
+				}
+				
+				return value.length >= 6;
+			}
+			
+			function validateConfirmPassword(value) {
+				const feedback = document.querySelector('[data-feedback="confirmPassword"]');
+				if (!value) {
+					showFeedback(feedback, '', '');
+					return false;
+				}
+				if (value !== password.value) {
+					showFeedback(feedback, 'Passwords do not match', 'invalid');
+					return false;
+				}
+				showFeedback(feedback, '✓ Passwords match', 'valid');
+				return true;
+			}
+			
+			function showFeedback(element, message, type) {
+				if (!element) return;
+				element.textContent = message;
+				element.className = 'real-time-feedback ' + type;
+			}
+			
+			// Add event listeners for real-time validation
+			firstName?.addEventListener('input', (e) => {
+				validateName('firstName', e.target.value);
+				updateInputState(e.target, validateName('firstName', e.target.value));
+			});
+			
+			lastName?.addEventListener('input', (e) => {
+				validateName('lastName', e.target.value);
+				updateInputState(e.target, validateName('lastName', e.target.value));
+			});
+			
+			email?.addEventListener('input', (e) => {
+				validateEmail(e.target.value);
+				updateInputState(e.target, validateEmail(e.target.value));
+			});
+			
+			phone?.addEventListener('input', (e) => {
+				validatePhone(e.target.value);
+				updateInputState(e.target, validatePhone(e.target.value));
+			});
+			
+			password?.addEventListener('input', (e) => {
+				validatePassword(e.target.value);
+				updateInputState(e.target, validatePassword(e.target.value));
+				// Re-validate confirm password when password changes
+				if (confirmPassword.value) {
+					validateConfirmPassword(confirmPassword.value);
+					updateInputState(confirmPassword, validateConfirmPassword(confirmPassword.value));
+				}
+			});
+			
+			confirmPassword?.addEventListener('input', (e) => {
+				validateConfirmPassword(e.target.value);
+				updateInputState(e.target, validateConfirmPassword(e.target.value));
+			});
+			
+			function updateInputState(input, isValid) {
+				if (!input || !input.value) {
+					input.classList.remove('valid', 'invalid');
+					return;
+				}
+				if (isValid) {
+					input.classList.remove('invalid');
+					input.classList.add('valid');
+				} else {
+					input.classList.remove('valid');
+					input.classList.add('invalid');
+				}
+			}
+			
+			// Form submission loading state
+			form.addEventListener('submit', function() {
+				submitBtn.disabled = true;
+				submitText.style.display = 'none';
+				submitLoader.style.display = 'inline';
+			});
+		})();
+	</script>
+</body>
+</html>

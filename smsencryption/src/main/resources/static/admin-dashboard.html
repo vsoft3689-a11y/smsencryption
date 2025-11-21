@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Admin Dashboard - SMS Encryption</title>
+	<link rel="stylesheet" href="/assets/css/styles.css" />
+	<style>
+		.stats-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 16px;
+			margin-bottom: 24px;
+		}
+		.stat-card {
+			background: linear-gradient(180deg, rgba(23, 34, 58, 0.5), rgba(13, 20, 36, 0.7));
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 20px;
+			text-align: center;
+		}
+		.stat-card h3 {
+			margin: 0 0 8px;
+			color: var(--muted);
+			font-size: 14px;
+		}
+		.stat-card .stat-value {
+			font-size: 32px;
+			font-weight: 800;
+			color: var(--primary);
+			margin: 0;
+		}
+		.user-table, .log-table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+		.user-table th, .user-table td,
+		.log-table th, .log-table td {
+			padding: 12px;
+			text-align: left;
+			border-bottom: 1px solid var(--border);
+		}
+		.user-table th, .log-table th {
+			background: rgba(15, 23, 41, 0.5);
+			color: var(--muted);
+			font-weight: 600;
+		}
+		.user-table tr:hover, .log-table tr:hover {
+			background: rgba(15, 23, 41, 0.3);
+		}
+		.status-badge {
+			padding: 4px 12px;
+			border-radius: 12px;
+			font-size: 12px;
+			font-weight: 600;
+		}
+		.status-active {
+			background: rgba(38, 230, 164, 0.2);
+			color: var(--accent);
+		}
+		.status-inactive {
+			background: rgba(255, 102, 124, 0.2);
+			color: var(--danger);
+		}
+		.role-badge {
+			padding: 4px 10px;
+			border-radius: 8px;
+			font-size: 11px;
+			font-weight: 600;
+			text-transform: uppercase;
+		}
+		.role-sender {
+			background: rgba(79, 140, 255, 0.2);
+			color: var(--primary);
+		}
+		.role-receiver {
+			background: rgba(255, 184, 77, 0.2);
+			color: var(--warning);
+		}
+		.role-admin {
+			background: rgba(255, 102, 124, 0.2);
+			color: var(--danger);
+		}
+		.action-buttons {
+			display: flex;
+			gap: 8px;
+		}
+		.btn-sm {
+			padding: 6px 12px;
+			font-size: 12px;
+		}
+		.activity-type {
+			padding: 4px 10px;
+			border-radius: 8px;
+			font-size: 11px;
+			font-weight: 600;
+		}
+		.type-register {
+			background: rgba(38, 230, 164, 0.2);
+			color: var(--accent);
+		}
+		.type-send_sms {
+			background: rgba(79, 140, 255, 0.2);
+			color: var(--primary);
+		}
+		.tab-buttons {
+			display: flex;
+			gap: 8px;
+			margin-bottom: 20px;
+			border-bottom: 1px solid var(--border);
+		}
+		.tab-btn {
+			padding: 12px 20px;
+			background: transparent;
+			border: none;
+			border-bottom: 2px solid transparent;
+			color: var(--muted);
+			cursor: pointer;
+			font-weight: 600;
+			transition: all 0.2s ease;
+		}
+		.tab-btn:hover {
+			color: var(--text);
+		}
+		.tab-btn.active {
+			color: var(--primary);
+			border-bottom-color: var(--primary);
+		}
+		.tab-content {
+			display: none;
+		}
+		.tab-content.active {
+			display: block;
+		}
+	</style>
+</head>
+<body>
+	<nav class="navbar">
+		<div class="container nav-wrap">
+			<a href="admin-dashboard.html" class="brand">
+				<div class="logo"></div>
+				<span>SMS Encryption</span>
+			</a>
+			<div class="nav-links">
+				<button class="btn ghost" data-logout style="display:none">Logout</button>
+			</div>
+		</div>
+	</nav>
+
+	<header class="hero container">
+		<h1 class="m-0">Admin Dashboard</h1>
+		<p class="lead">Manage users, monitor system activity, and handle security</p>
+		<span data-greeting class="help"></span>
+	</header>
+
+	<section class="container section" id="stats">
+		<h2>System Statistics</h2>
+		<div class="stats-grid">
+			<div class="stat-card">
+				<h3>Total Users</h3>
+				<p class="stat-value" id="totalUsers">-</p>
+			</div>
+			<div class="stat-card">
+				<h3>Active Users</h3>
+				<p class="stat-value" id="activeUsers">-</p>
+			</div>
+			<div class="stat-card">
+				<h3>Total Messages</h3>
+				<p class="stat-value" id="totalMessages">-</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="container section">
+		<div class="tab-buttons">
+			<button class="tab-btn active" onclick="showTab('users', this)">User Management</button>
+			<button class="tab-btn" onclick="showTab('activity', this)">System Activity Logs</button>
+			<button class="tab-btn" onclick="showTab('suspicious', this)">Suspicious Users</button>
+			<button class="tab-btn" onclick="showTab('security', this)">Security & Maintenance</button>
+		</div>
+
+		<!-- User Management Tab -->
+		<div id="usersTab" class="tab-content active">
+			<h2 id="usersTabTitle" class="m-0">User Management</h2>
+			<p class="desc">Manage user accounts, activate/deactivate, and block suspicious users</p>
+			<div class="card">
+				<table class="user-table">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Name</th>
+							<th>Email</th>
+							<th>Phone</th>
+							<th>Role</th>
+							<th>Status</th>
+							<th>Messages</th>
+							<th>Created</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="usersTableBody">
+						<tr>
+							<td colspan="9" style="text-align: center; padding: 20px;">Loading users...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- System Activity Logs Tab -->
+		<div id="activityTab" class="tab-content">
+			<h2>System Activity Logs</h2>
+			<p class="desc">Monitor all system activities including user registrations and SMS sending</p>
+			<div class="card">
+				<table class="log-table">
+					<thead>
+						<tr>
+							<th>Time</th>
+							<th>Activity Type</th>
+							<th>Description</th>
+							<th>User</th>
+						</tr>
+					</thead>
+					<tbody id="activityLogsBody">
+						<tr>
+							<td colspan="4" style="text-align: center; padding: 20px;">Loading activity logs...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Suspicious Users Tab -->
+		<div id="suspiciousTab" class="tab-content">
+			<h2>Suspicious Users</h2>
+			<p class="desc">Review and approve or block users with unusual activity patterns</p>
+			<div class="card">
+				<table class="user-table">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Name</th>
+							<th>Email</th>
+							<th>Phone</th>
+							<th>Role</th>
+							<th>Status</th>
+							<th>Messages</th>
+							<th>Created</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="suspiciousUsersBody">
+						<tr>
+							<td colspan="9" style="text-align: center; padding: 20px;">Loading suspicious users...</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Security & Maintenance Tab -->
+		<div id="securityTab" class="tab-content">
+			<h2>Security & Maintenance</h2>
+			<p class="desc">System security settings and maintenance operations</p>
+			<div class="grid-3">
+				<div class="card">
+					<h3>🔒 Security Settings</h3>
+					<p style="color: var(--muted); margin-top: 12px;">System security is enabled with:</p>
+					<ul style="color: var(--muted); margin-top: 8px; padding-left: 20px;">
+						<li>JWT-based authentication</li>
+						<li>BCrypt password hashing</li>
+						<li>Role-based access control</li>
+						<li>HTTPS transport encryption</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h3>🛠️ Maintenance</h3>
+					<p style="color: var(--muted); margin-top: 12px;">System maintenance operations:</p>
+					<div style="margin-top: 16px;">
+						<button class="btn btn-sm" onclick="refreshSystem()">Refresh System Data</button>
+					</div>
+					<div style="margin-top: 12px;">
+						<button class="btn btn-sm secondary" onclick="clearCache()">Clear Cache</button>
+					</div>
+				</div>
+				<div class="card">
+					<h3>📊 System Health</h3>
+					<p style="color: var(--muted); margin-top: 12px;">Current system status:</p>
+					<div style="margin-top: 16px;">
+						<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+							<span>Database:</span>
+							<span style="color: var(--accent);">✓ Healthy</span>
+						</div>
+						<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+							<span>Encryption:</span>
+							<span style="color: var(--accent);">✓ Operational</span>
+						</div>
+						<div style="display: flex; justify-content: space-between;">
+							<span>API:</span>
+							<span style="color: var(--accent);">✓ Running</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="container">© <span id="year"></span> SMS Encryption. All rights reserved.</div>
+	</footer>
+
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+	<script src="/assets/js/app.js"></script>
+	<script>
+		const API_BASE = '/api';
+		
+		function getToken() {
+			return sessionStorage.getItem('sms_token');
+		}
+		
+		function showTab(tabName, clickedButton) {
+			// Hide all tabs
+			document.querySelectorAll('.tab-content').forEach(tab => {
+				tab.classList.remove('active');
+			});
+			document.querySelectorAll('.tab-btn').forEach(btn => {
+				btn.classList.remove('active');
+			});
+			
+			// Show selected tab
+			document.getElementById(tabName + 'Tab').classList.add('active');
+			if (clickedButton) {
+				clickedButton.classList.add('active');
+			} else if (window.event && window.event.target) {
+				window.event.target.classList.add('active');
+			} else {
+				// If called programmatically, find and activate the button
+				document.querySelectorAll('.tab-btn').forEach(btn => {
+					if (btn.textContent.includes(tabName === 'users' ? 'User Management' : 
+					                                tabName === 'activity' ? 'System Activity' :
+					                                tabName === 'suspicious' ? 'Suspicious' :
+					                                tabName === 'security' ? 'Security' : '')) {
+						btn.classList.add('active');
+					}
+				});
+			}
+			
+			// Load data for the tab
+			if (tabName === 'users') {
+				loadUsers();
+			} else if (tabName === 'activity') {
+				loadActivityLogs();
+			} else if (tabName === 'suspicious') {
+				loadSuspiciousUsers();
+			}
+		}
+		
+		async function loadStats() {
+			try {
+				const token = getToken();
+				if (!token) {
+					window.location.href = 'login.html';
+					return;
+				}
+				
+				const response = await fetch(API_BASE + '/admin/stats', {
+					headers: {
+						'Authorization': `Bearer ${token}`
+					}
+				});
+				
+				if (response.ok) {
+					const stats = await response.json();
+					document.getElementById('totalUsers').textContent = stats.totalUsers || 0;
+					document.getElementById('activeUsers').textContent = stats.activeUsers || 0;
+					document.getElementById('totalMessages').textContent = stats.totalMessages || 0;
+				} else if (response.status === 403 || response.status === 401) {
+					alert('Access denied. Admin privileges required.');
+					window.location.href = 'login.html';
+				}
+			} catch (error) {
+				console.error('Error loading stats:', error);
+			}
+		}
+		
+		async function loadUsers() {
+			try {
+				console.log('loadUsers() called');
+				const token = getToken();
+				if (!token) {
+					console.error('No token found');
+					const tbody = document.getElementById('usersTableBody');
+					if (tbody) {
+						tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--danger);">Not authenticated. Redirecting to login...</td></tr>';
+					}
+					setTimeout(() => {
+						window.location.href = 'login.html';
+					}, 1000);
+					return;
+				}
+				
+				const tbody = document.getElementById('usersTableBody');
+				if (!tbody) {
+					console.error('usersTableBody element not found');
+					return;
+				}
+				
+				// Show loading state
+				tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px;">Loading users...</td></tr>';
+				
+				console.log('Fetching users from API...');
+				const response = await fetch(API_BASE + '/admin/users', {
+					headers: {
+						'Authorization': `Bearer ${token}`
+					}
+				});
+				
+				console.log('Response status:', response.status);
+				
+				if (response.ok) {
+					const users = await response.json();
+					console.log('Users received:', users);
+					
+					if (!users || !Array.isArray(users) || users.length === 0) {
+						tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px;">No users found</td></tr>';
+						console.log('No users found');
+						return;
+					}
+					
+					const usersHtml = users.map(user => {
+						const createdDate = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A';
+						const statusClass = user.isActive ? 'status-active' : 'status-inactive';
+						const statusText = user.isActive ? 'Active' : 'Inactive';
+						const roleClass = `role-${(user.role || '').toLowerCase()}`;
+						
+						return `
+							<tr>
+								<td>${user.id || 'N/A'}</td>
+								<td>${(user.firstName || '')} ${(user.lastName || '')}</td>
+								<td>${user.email || 'N/A'}</td>
+								<td>${user.phone || 'N/A'}</td>
+								<td><span class="role-badge ${roleClass}">${user.role || 'N/A'}</span></td>
+								<td><span class="status-badge ${statusClass}">${statusText}</span></td>
+								<td>${user.messageCount || 0}</td>
+								<td>${createdDate}</td>
+								<td>
+									<div class="action-buttons">
+										${user.isActive 
+											? `<button class="btn btn-sm secondary" onclick="manageUser(${user.id}, 'block')">Block</button>`
+											: `<button class="btn btn-sm" onclick="manageUser(${user.id}, 'unblock')">Approve/Unblock</button>`
+										}
+									</div>
+								</td>
+							</tr>
+						`;
+					}).join('');
+					
+					tbody.innerHTML = usersHtml;
+					console.log('Users HTML set, row count:', users.length);
+				} else if (response.status === 403 || response.status === 401) {
+					const tbody = document.getElementById('usersTableBody');
+					if (tbody) {
+						tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--danger);">Access denied. Admin privileges required.</td></tr>';
+					}
+					alert('Access denied. Admin privileges required.');
+					setTimeout(() => {
+						window.location.href = 'login.html';
+					}, 1000);
+				} else {
+					const tbody = document.getElementById('usersTableBody');
+					const errorText = await response.text().catch(() => 'Unknown error');
+					console.error('Error loading users:', response.status, errorText);
+					if (tbody) {
+						tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--danger);">Error loading users. Please refresh the page.</td></tr>';
+					}
+				}
+			} catch (error) {
+				console.error('Error in loadUsers:', error);
+				const tbody = document.getElementById('usersTableBody');
+				if (tbody) {
+					tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--danger);">Error loading users: ' + (error.message || 'Network error') + '. Please check console and refresh the page.</td></tr>';
+				}
+			}
+		}
+		
+		async function loadActivityLogs() {
+			try {
+				const token = getToken();
+				if (!token) return;
+				
+				const response = await fetch(API_BASE + '/admin/activity-logs', {
+					headers: {
+						'Authorization': `Bearer ${token}`
+					}
+				});
+				
+				if (response.ok) {
+					const logs = await response.json();
+					const tbody = document.getElementById('activityLogsBody');
+					
+					if (logs.length === 0) {
+						tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 20px;">No activity logs found</td></tr>';
+						return;
+					}
+					
+					tbody.innerHTML = logs.map(log => {
+						const timeStr = new Date(log.timestamp).toLocaleString();
+						const typeClass = `type-${log.activityType.toLowerCase()}`;
+						
+						return `
+							<tr>
+								<td>${timeStr}</td>
+								<td><span class="activity-type ${typeClass}">${log.activityType}</span></td>
+								<td>${log.description}</td>
+								<td>${log.userEmail || 'N/A'}</td>
+							</tr>
+						`;
+					}).join('');
+				}
+			} catch (error) {
+				console.error('Error loading activity logs:', error);
+				document.getElementById('activityLogsBody').innerHTML = 
+					'<tr><td colspan="4" style="text-align: center; padding: 20px; color: var(--danger);">Error loading logs.</td></tr>';
+			}
+		}
+		
+		async function loadSuspiciousUsers() {
+			try {
+				const token = getToken();
+				if (!token) return;
+				
+				const response = await fetch(API_BASE + '/admin/suspicious-users', {
+					headers: {
+						'Authorization': `Bearer ${token}`
+					}
+				});
+				
+				if (response.ok) {
+					const users = await response.json();
+					const tbody = document.getElementById('suspiciousUsersBody');
+					
+					if (users.length === 0) {
+						tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 20px;">No suspicious users found</td></tr>';
+						return;
+					}
+					
+					tbody.innerHTML = users.map(user => {
+						const createdDate = new Date(user.createdAt).toLocaleDateString();
+						const statusClass = user.isActive ? 'status-active' : 'status-inactive';
+						const statusText = user.isActive ? 'Active' : 'Inactive';
+						const roleClass = `role-${user.role.toLowerCase()}`;
+						
+						return `
+							<tr>
+								<td>${user.id}</td>
+								<td>${user.firstName} ${user.lastName}</td>
+								<td>${user.email}</td>
+								<td>${user.phone}</td>
+								<td><span class="role-badge ${roleClass}">${user.role}</span></td>
+								<td><span class="status-badge ${statusClass}">${statusText}</span></td>
+								<td>${user.messageCount || 0}</td>
+								<td>${createdDate}</td>
+								<td>
+									<div class="action-buttons">
+										${user.isActive 
+											? `<button class="btn btn-sm secondary" onclick="manageUser(${user.id}, 'block')">Block</button>`
+											: `<button class="btn btn-sm" onclick="manageUser(${user.id}, 'unblock')">Approve</button>`
+										}
+									</div>
+								</td>
+							</tr>
+						`;
+					}).join('');
+				}
+			} catch (error) {
+				console.error('Error loading suspicious users:', error);
+				document.getElementById('suspiciousUsersBody').innerHTML = 
+					'<tr><td colspan="9" style="text-align: center; padding: 20px; color: var(--danger);">Error loading suspicious users.</td></tr>';
+			}
+		}
+		
+		async function manageUser(userId, action) {
+			if (!confirm(`Are you sure you want to ${action} this user?`)) {
+				return;
+			}
+			
+			try {
+				const token = getToken();
+				const response = await fetch(API_BASE + '/admin/users/manage', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'Authorization': `Bearer ${token}`
+					},
+					body: JSON.stringify({
+						userId: userId,
+						action: action
+					})
+				});
+				
+				if (response.ok) {
+					alert(`User ${action === 'block' ? 'blocked' : 'approved/unblocked'} successfully.`);
+					loadUsers();
+					loadSuspiciousUsers();
+					loadStats();
+				} else {
+					const error = await response.text();
+					alert('Error: ' + error);
+				}
+			} catch (error) {
+				console.error('Error managing user:', error);
+				alert('Error managing user. Please try again.');
+			}
+		}
+		
+		function refreshSystem() {
+			if (confirm('Refresh all system data?')) {
+				loadStats();
+				loadUsers();
+				loadActivityLogs();
+				loadSuspiciousUsers();
+				alert('System data refreshed successfully.');
+			}
+		}
+		
+		function clearCache() {
+			if (confirm('Clear system cache? This will refresh all data.')) {
+				sessionStorage.clear();
+				refreshSystem();
+				alert('Cache cleared. Please refresh the page.');
+			}
+		}
+		
+		// Check if user is admin
+		function checkAdminAccess() {
+			try {
+				const userStr = sessionStorage.getItem('sms_user');
+				if (!userStr) {
+					window.location.href = 'login.html';
+					return;
+				}
+				const user = JSON.parse(userStr);
+				if (user.role !== 'ADMIN') {
+					alert('Access denied. Admin privileges required.');
+					window.location.href = 'login.html';
+					return;
+				}
+			} catch (error) {
+				window.location.href = 'login.html';
+			}
+		}
+		
+		// Initialize on page load
+		document.addEventListener('DOMContentLoaded', function() {
+			checkAdminAccess();
+			
+			// Check if view=users parameter is present (from User Management link)
+			const params = new URLSearchParams(location.search);
+			const view = params.get('view');
+			
+			if (view === 'users') {
+				// Hide header and stats section, show only User Management
+				const header = document.querySelector('.hero');
+				if (header) {
+					header.style.display = 'none';
+				}
+				const statsSection = document.getElementById('stats');
+				if (statsSection) {
+					statsSection.style.display = 'none';
+				}
+				
+				// Hide tab buttons, show only User Management content
+				const tabButtons = document.querySelector('.tab-buttons');
+				if (tabButtons) {
+					tabButtons.style.display = 'none';
+				}
+				
+				// Update User Management title to be more prominent
+				const usersTabTitle = document.getElementById('usersTabTitle');
+				if (usersTabTitle) {
+					usersTabTitle.className = 'm-0';
+					usersTabTitle.style.fontSize = '2em';
+					usersTabTitle.style.marginBottom = '16px';
+				}
+				
+				// Ensure users tab is visible
+				const usersTab = document.getElementById('usersTab');
+				if (usersTab) {
+					usersTab.classList.add('active');
+					usersTab.style.display = 'block';
+				}
+				
+				// Hide other tabs
+				document.querySelectorAll('.tab-content').forEach(tab => {
+					if (tab.id !== 'usersTab') {
+						tab.classList.remove('active');
+						tab.style.display = 'none';
+					}
+				});
+				
+				document.querySelectorAll('.tab-btn').forEach(btn => {
+					if (btn.textContent.includes('User Management')) {
+						btn.classList.add('active');
+					} else {
+						btn.classList.remove('active');
+					}
+				});
+				
+				// Load users immediately for User Management view
+				// Ensure DOM is ready before loading
+				setTimeout(() => {
+					loadUsers();
+				}, 100);
+			} else {
+				// Default view - show everything
+				loadStats();
+				// Refresh stats every 30 seconds
+				setInterval(loadStats, 30000);
+				loadUsers();
+			}
+		});
+	</script>
+</body>
+</html>
